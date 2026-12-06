@@ -68,7 +68,7 @@ class SemanticEmbedder:
         )
 
         # Build TF-IDF matrix (n_docs, n_terms)
-        tfidf = np.zeros((n_docs, n_terms), dtype=np.float32)
+        tfidf: FloatArray = np.zeros((n_docs, n_terms), dtype=np.float32)
         for row_idx, toks in enumerate(doc_tokens):
             counts = Counter(toks)
             for term, tf in counts.items():
